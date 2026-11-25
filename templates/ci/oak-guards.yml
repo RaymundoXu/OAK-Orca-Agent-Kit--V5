@@ -1,0 +1,69 @@
+# OAK V5 guard checks — copy to .github/workflows/oak-guards.yml in a project repository.
+# OAK V5 护栏检查 —— 复制到项目仓库的 .github/workflows/oak-guards.yml。
+#
+# Then make these jobs REQUIRED status checks on main (branch protection or ruleset).
+# 然后在 main 的分支保护或 ruleset 里，把下面几个 job 设为必过检查。
+# Private repositories need GitHub Pro/Team/Enterprise for that; see oak/ENFORCEMENT.md.
+# 私有仓库需要 GitHub Pro/Team/Enterprise 才能设必过检查，见 oak/ENFORCEMENT.md。
+#
+# Test in a throwaway repository before relying on it. / 先在测试仓库里试通再正式使用。
+
+name: oak-guards
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  secret-scan:
+    # Fails if credentials or keys appear in the PR's history. / PR 历史里出现凭据或密钥就失败。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.18.4 \
+            detect --source /repo --redact --exit-code 1 \
+            --log-opts "origin/${{ github.base_ref }}..HEAD"
+
+  tests:
+    # Replace the command with the project's real test command. Money, ledger and permission
+    # tests must be part of it for high-risk projects.
+    # 把命令换成项目真实的测试命令。高风险项目必须包含金额、账本和权限相关的测试。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run project tests
+        run: |
+          echo "Replace with e.g. 'npm ci && npm test' / 替换为项目的测试命令，例如 npm ci && npm test"
+          exit 1
+
+  qa-outcome:
+    # For PRs labelled oak-high-risk, merging requires the label oak-qa-passed, added by the QA Lead
+    # after independent verification. All bots share the Owner's GitHub identity, so this blocks
+    # accidental merges but does not prove who added the label (see oak/ENFORCEMENT.md).
+    # 带 oak-high-risk 标签的 PR，必须有 QA Lead 独立验证后加上的 oak-qa-passed 标签才能合并。
+    # 所有 Bot 共用 Owner 的 GitHub 身份，所以它能防止误合并，但不能证明是谁加的标签。
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check QA outcome label
+        env:
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+        run: |
+          echo "Labels: $LABELS"
+          if echo "$LABELS" | grep -q '"oak-high-risk"'; then
+            if echo "$LABELS" | grep -q '"oak-qa-passed"'; then
+              echo "High-risk PR with QA outcome: passed"
+            else
+              echo "High-risk PR without oak-qa-passed label / 高风险 PR 还没有 QA 通过标记"
+              exit 1
+            fi
+          else
+            echo "Not high-risk; no QA label required / 非高风险 PR，不需要 QA 标记"
+          fi

@@ -4,7 +4,7 @@ The Issue body holds only the current status. Overwrite it when the status chang
 
 ```markdown
 ## Current status (updated YYYY-MM-DD by <who>)
-Tier: <…> · Stage: <define / deliver / verify / release / done>
+Tier: <…> · Stage: <define / early validation / deliver / verify / release / done>
 
 **Done**
 - <…>

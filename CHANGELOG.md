@@ -31,6 +31,16 @@ First open-source release. Merges OAK V4 and the Bot Team harness into one syste
 - Metrics and monthly retros; documentation-only changes need no pilot.
   加入度量和每月复盘；纯文档修改不再需要先跑试点。
 
+**Enforcement and oversight / 执行与监督**
+- Three enforcement layers (judgement, workflow, hard guards) with a rule-by-rule table and residual risks; CI guard workflow template; install step 7 audits guards per repository, changes only with Owner approval.
+  三个执行层（判断、流程、硬性护栏），逐条列出关键规则的执行机制和剩余风险；附 CI 护栏模板；安装第 7 步逐个仓库检查护栏，修改需 Owner 批准。
+- GitHub Project restored as the management view: Chief of Staff is the single writer of Project fields, synced from Issues; Done requires QA pass plus the Owner's release decision.
+  恢复 GitHub Project 作为管理视图：Chief of Staff 是 Project 字段唯一的写入者，按 Issue 同步；Done 需要 QA 通过加 Owner 的上线决定。
+- Class B timeout defined once (OAK section 5): weekends and away days excluded, objections, changed recommendations, "hold", and the gate-resolution basis.
+  B 类超时规则只在总则第 5 节定义一次：不计周末和休假日，并写清反对、建议变化、“hold”以及 resolve gate 的依据。
+- Early validation (stage 2a): a thin end-to-end slice tests the riskiest assumptions before building out; advisory only, separate from formal acceptance.
+  早期验证（阶段 2a）：铺开前用一条端到端的薄切片验证高风险假设；只给建议，和正式验收分开。
+
 **Delegated to Orca / 交给 Orca 原生功能**
 - Task state, handoffs, retry identity, context recovery and worktree isolation now use Orca orchestration (Runs, Tasks, Dispatches, gates, worker_done).
   任务状态、交接、重试编号、上下文恢复和 worktree 隔离，改用 Orca orchestration（Run、Task、Dispatch、gate、worker_done）。
