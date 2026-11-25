@@ -1,0 +1,52 @@
+# Changelog / 变更记录
+
+## 5.0.0 — 2026-11-25
+
+First open-source release. Merges OAK V4 and the Bot Team harness into one system.
+首个开源版本。把 OAK V4 和 Bot Team 合并为一套制度。
+
+**Structure / 结构**
+- Two layers: Leads (management, resident Orca Bots) and Crew (execution, formerly "Workers").
+  分为两层：Leads（管理层，常驻 Orca Bot）和 Crew（执行层，原来的 Worker）。
+- Engineering Director and OAK Director merged into a single Engineering Lead.
+  Engineering Director 和 OAK Director 合并为 Engineering Lead。
+- Delivery Manager becomes Chief of Staff: the Owner's single daily contact, no longer a message relay or sole status writer.
+  Delivery Manager 改为 Chief of Staff：Owner 唯一的日常对接人，不再传话，也不再独家写状态。
+- QA Director becomes QA Lead, using a different company's model from the Engineering Lead (Claude Code vs Codex).
+  QA Director 改为 QA Lead，使用和 Engineering Lead 不同公司的模型（Claude Code 对 Codex）。
+- Crew: Pi, OpenCode2, Codex, Claude (read-only), Grok (read-only). Model bindings are declared locally in LOCAL.md.
+  Crew：Pi、OpenCode2、Codex、Claude（只读）、Grok（只读）。模型绑定在本机的 LOCAL.md 里声明。
+
+**Process / 流程**
+- Handoffs reduced to three fixed points: launch pack, integration candidate, release decision.
+  交接减为三个固定节点：上线包、集成候选、上线决定。
+- Project and change tiers (light, standard, high-risk) replace the earlier gate matrix.
+  项目档位和单次改动档位（轻量、标准、高风险）取代原来的门禁矩阵。
+- Per-project authority table (Classes A–D); Class B proceeds after 24 hours, Class C never proceeds on timeout.
+  每个项目一张授权表（A 到 D 类）；B 类 24 小时后按建议执行，C 类永不超时执行。
+- One-page technical plan, Claude Crew simplicity review, and five tripwires against over-engineering.
+  一页技术方案、Claude Crew 简化审查和五项警戒线，用来防止过度设计。
+- Owner-facing daily brief separated from evidence; Issue bodies limited to one screen.
+  给 Owner 的每日汇总和证据分开存放；Issue 正文限一屏。
+- Metrics and monthly retros; documentation-only changes need no pilot.
+  加入度量和每月复盘；纯文档修改不再需要先跑试点。
+
+**Delegated to Orca / 交给 Orca 原生功能**
+- Task state, handoffs, retry identity, context recovery and worktree isolation now use Orca orchestration (Runs, Tasks, Dispatches, gates, worker_done).
+  任务状态、交接、重试编号、上下文恢复和 worktree 隔离，改用 Orca orchestration（Run、Task、Dispatch、gate、worker_done）。
+
+**Kept / 保留**
+- All money, permission and migration invariants (now in `oak/MONEY_SAFETY.md`), with new sections on children's and patient data and clinical boundaries.
+  全部资金、权限和迁移底线（整理进 `oak/MONEY_SAFETY.md`），并新增儿童与患者资料、临床边界的条款。
+- At most 3 unfinished Crew, read-only Crew triggers, change approach after two failures, never resend on unknown outcome.
+  最多 3 个未结束的 Crew、只读 Crew 的触发条件、失败两次就换方法、结果不明不重发。
+
+**Bilingual / 双语**
+- Every content file in English (`X.md`) and Chinese (`X.zh-CN.md`); the installer deploys the chosen language under canonical names.
+  每个文件都有英文版（`X.md`）和中文版（`X.zh-CN.md`），安装脚本按所选语言部署到标准文件名。
+
+## Earlier versions / 更早的版本
+- Bot Team harness 1.0 (five Director bots). / Bot Team 1.0（五个 Director Bot）。
+- 4.0.0-rc.1, never formally released. / 4.0.0-rc.1，未正式发布。
+- V3: on-demand loading, proportional verification. / V3：按需加载、按比例验证。
+- V2: built on Orca native orchestration. / V2：基于 Orca 原生编排。
