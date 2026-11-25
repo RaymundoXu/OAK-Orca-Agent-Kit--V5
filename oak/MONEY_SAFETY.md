@@ -13,6 +13,7 @@ This file applies to high-risk projects and to any change that touches money, pe
 
 - A payment is always an explicit human action. Development environments may simulate it; every production payment is Class C in the authority table.
 - Each payment has a stable identity (for example a withdrawal number). Retries reuse that identity and never create a new one.
+- Duplicate prevention is enforced by code and database: idempotency keys plus unique constraints, with the related tests as required CI checks (see `oak/ENFORCEMENT.md`). Agent discipline alone does not count.
 - **Unknown outcome means no resend.** After a timeout, disconnect or page refresh, check Orca's execution records, local operation records and the actual state of the other system (bank, accounting software, practice-management system, etc.). No success receipt is not proof that nothing happened.
 - Only an operation durably recorded as "outcome unknown" and confirmed not to have executed may be resent explicitly, **with the same identity**. Operations known to have succeeded or failed are never resent.
 - Real payment and send quotas, failure counters, and hard limits set by the Owner are never reset — not by new sessions, new models or rule changes.
@@ -23,6 +24,7 @@ This file applies to high-risk projects and to any change that touches money, pe
 - Enforce permissions on the server, and in the database where appropriate. Hiding a button in the UI is not access control.
 - Each organisation's external integrations use that organisation's own connection and credentials.
 - Credentials are stored encrypted on the server; APIs never return full credentials; credentials, real financial data and real patient data never go into Git or test fixtures.
+- Production credentials are never stored where any agent can read them — only in the deployment environment or with the Owner personally. Agent machines hold only test and staging credentials.
 - Tests use synthetic data by default. Read-only checks against real data are Class C, and only redacted summaries are recorded.
 
 ## 4. Independent review

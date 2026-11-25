@@ -65,7 +65,7 @@ orca orchestration gate-create --task <taskId> --question "<question> (recommend
 orca orchestration gate-resolve --id <gateId> --resolution "<the Owner's decision>" --json
 ```
 
-When you create a gate, also post an Issue comment starting with "Awaiting Owner decision [B] or [C]:". A gate may be resolved only on the Owner's own decision: the Owner replies in the gate directly, or the Chief of Staff quotes the Owner's reply verbatim, with a timestamp, in the Issue. Crew recommendations never count. When a Class B item proceeds on timeout, the Chief of Staff's timeout record in the Issue is the basis.
+When you create a gate, also post an Issue comment starting with "Awaiting Owner decision [B] or [C]:". A gate may be resolved only on one of the two bases in section 5 of `oak/OAK.md`: the Owner's own reply, or a Class B timeout recorded by the Chief of Staff. Crew recommendations never count.
 
 Recovering after losing context:
 

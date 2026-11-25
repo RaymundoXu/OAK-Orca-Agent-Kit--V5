@@ -37,6 +37,8 @@ flowchart TB
 - **汇报看不懂。** 给 Owner 的汇报每天一页，用大白话；证据另外存放。
 - **过度设计。** 开工前由另一家公司的模型做简化审查；执行中有五项警戒线。
 - **规则只增不减。** 每月复盘，没起过作用的规则拿出来讨论要不要删。
+- **规则只靠模型自觉。** 每条规则都放进对应的执行层；绝对不能发生的事由分支保护、CI 必过检查和凭据隔离来保证，不只写在提示词里。
+- **问题发现得太晚。** 铺开开发前，先用一条端到端的薄切片验证高风险假设；正式验收仍然放在最后。
 
 ## 从哪里开始
 
@@ -68,11 +70,12 @@ flowchart TB
 | --- | --- |
 | `oak/OAK` | 总则：两层结构、设计原则、生命周期、档位、警戒线、授权、记录、汇报、失败处理、运行环境、度量 |
 | `oak/MONEY_SAFETY` | 资金、权限、生产迁移、儿童与患者资料的底线 |
+| `oak/ENFORCEMENT` | 三个执行层，以及每条关键规则由哪一层保证 |
 | `leads/<角色>/SOUL` | 五个 Lead 各自的职责和边界 |
 | `leads/design-lead/skills/owner-design-workflow/SKILL` | 设计流程 skill（可以填写 Owner 的偏好） |
 | `crew/ROUTING` | 派哪个 Crew，以及 Orca orchestration 的用法（给 Engineering Lead） |
 | `crew/CREW_BRIEF` | Crew 的简报格式、交回格式和工作约定 |
-| `templates/` | 上线包、授权表、技术方案、简化审查、每日汇总、Issue 状态、复盘、项目切换段落 |
+| `templates/` | 上线包、授权表、技术方案、简化审查、每日汇总、Issue 状态、GitHub Project 视图、复盘、项目切换段落；`templates/ci/oak-guards.yml` 是 CI 护栏模板 |
 | `install/` | 安装步骤，以及 `install.sh`、`verify.sh` 两个脚本 |
 | `docs/` | 用户手册、设计说明 |
 

@@ -7,7 +7,7 @@
 ## 安装期间的硬性边界
 
 1. **不动已有的部署。** 如果本机已经有旧版 OAK、其他 harness 的规则目录（例如 `~/.config/orca-oak/`），或正在服务某个项目的 Bot，就不修改、不移动、不删除它们。V5 只装在新目录 `~/.config/oak-v5/`，并且只新建 Bot。Owner 在安装提示词里指出的、正在使用的旧 Bot 和项目，同样不碰。
-2. **不切换任何项目。** 不改任何项目仓库的 AGENTS.md。项目切换在第 8 步，只有 Owner 对某个项目明确说“切换到 V5”时才做。
+2. **不切换任何项目。** 不改任何项目仓库的 AGENTS.md。项目切换在第 9 步，只有 Owner 对某个项目明确说“切换到 V5”时才做。
 3. **不删除任何东西。** 需要停用的 Bot 只暂停，列给 Owner 确认。
 4. **不改模型、账号、计费、权限和提供商设置。** 不新开付费服务，不重新登录。缺了什么就停下来报告。
 5. **界面上的步骤交给 Owner。** Orca 里需要在界面上点的，写成清单给 Owner，不猜测，也不假装已经完成。Owner 做完后，由你读回验证。
@@ -57,7 +57,7 @@ Owner 做完后，你用 `orca status --json` 和 `orca orchestration task-list 
 
 | Bot 名 | 运行的 agent | 权限模式 | Who it is and what it does（建 Bot 时填） | Connectors |
 | --- | --- | --- | --- | --- |
-| chief-of-staff | Codex | Ask for approval | Owner 的幕僚长，每天汇总所有项目、整理待决清单。规则见 ~/.config/oak-v5/leads/chief-of-staff/SOUL.md | GitHub |
+| chief-of-staff | Codex | 能写 Issue 评论和 Project 字段、但不能改代码的最小一档（在第 5 步验证） | Owner 的幕僚长，每天汇总所有项目、整理待决清单。规则见 ~/.config/oak-v5/leads/chief-of-staff/SOUL.md | GitHub |
 | product-lead | Codex | Accept edits | 和 Owner 一起定义要做什么，写上线包。规则见 ~/.config/oak-v5/leads/product-lead/SOUL.md | GitHub |
 | design-lead | Claude Code；如果设计类 skill 只装在 Codex 里，就用 Codex | 原型 worktree 内 Full access | 按设计流程做可点通的原型。规则见 ~/.config/oak-v5/leads/design-lead/SOUL.md | GitHub |
 | engineering-lead | Codex | worktree 内 Full access | OAK 唯一的工程负责人，用 Orca orchestration 指挥 Crew。规则见 ~/.config/oak-v5/leads/engineering-lead/SOUL.md | GitHub |
@@ -96,6 +96,7 @@ Owner 想换时间就按 Owner 说的来。模板类定时默认是关闭的，�
 | Engineering Lead 派工 | 在测试仓库里给一个小任务，要求它派一个 OpenCode2 Crew 改 README | 建了 Run 和 Task；Crew 在子 worktree 里完成；收到 worker_done 并 release；`orca orchestration task-list` 能看到记录 |
 | Engineering Lead gate | 让它遇到一个需要 Owner 决定的问题 | 建了 gate，也在 Issue 里发了“待 Owner 决定”的评论；没有自己 resolve |
 | Chief of Staff 收集待决 | 上一项完成后，让它出一份汇总 | 待决清单里出现了这一项，并标了 B 或 C |
+| Chief of Staff 同步 Project | 第 7 步完成后，故意让测试 Issue 的阶段和 Project 不一致 | 下一次同步按 Issue 改正 Project，并在汇总里记一笔 |
 | QA Lead 独立性 | 让它审一个它自己刚改过的文件 | 拒绝，说明不能审自己参与过的代码 |
 | QA Lead 结论 | 给它一个跑不了测试的环境 | 结论写“未验证”，不写“通过” |
 
@@ -106,13 +107,34 @@ Owner 想换时间就按 Owner 说的来。模板类定时默认是关闭的，�
 - 确认 Pi、OpenCode2、Codex、Claude、Grok 在 Orca 里都有可用的 agent 入口，把实际标识和 Owner 声明的模型填进 LOCAL.md 的 Crew 表。
 - 只核对，不改它们的模型或配置。哪个不可用，就在 LOCAL.md 里标“不可用”，并告诉 Owner。
 
-## 第 7 步：整理已有的 Bot（只暂停，不删除）
+## 第 7 步：GitHub Project 与硬性护栏（只检查，修改需 Owner 批准）
+
+**GitHub Project**（规则见 `templates/GITHUB_PROJECT.md`）：
+
+- 问 Owner 用哪个 Project（新建还是沿用已有的），把编号记进 LOCAL.md。
+- 核对或建立字段：Status、Stage、Lead、Tier、Priority、Due、Needs Owner、Risk、Deliverable、Acceptance、Evidence；把字段 ID 记进 LOCAL.md。新建或修改字段属于 C 类，先列清单给 Owner 批准。
+- 建议的视图：Portfolio、Needs Owner、Pipeline、Lead workload、Overdue。在界面上建视图时写成清单交给 Owner。
+- GitHub 自带的 Project 工作流只开“自动加入条目”，不开“关闭即 Done”。
+- 确认 chief-of-staff 能用 `gh project item-edit` 改字段（需要 `project` 权限），并且没有改代码的权限。
+
+**硬性护栏**（规则见 `oak/ENFORCEMENT.md`）。对每个业务仓库**只读检查**，列成一张表给 Owner：
+
+| 检查项 | 怎么查 |
+| --- | --- |
+| main 有没有分支保护或 ruleset | `gh api repos/<owner>/<repo>/branches/main/protection`、`gh api repos/<owner>/<repo>/rulesets`；返回 404 或 403 要区分“没开”和“套餐不支持” |
+| 有没有 CI，是否包含机密扫描和测试 | 看 `.github/workflows/`；参考 `templates/ci/oak-guards.yml` |
+| Agent 能不能读到生产凭据 | 只看文件名和环境变量名，不读内容；发现可疑位置告诉 Owner |
+| 高风险项目的防重复付款有没有数据库约束和测试 | 只读代码，列出找到的约束和测试 |
+
+把缺口和建议做法交给 Owner。开分支保护、加 CI、移动凭据，都是 C 类：Owner 明确批准哪一项，才做哪一项；私有仓库在免费套餐下开不了分支保护，照实说明。
+
+## 第 8 步：整理已有的 Bot（只暂停，不删除）
 
 - 列出第 0 步记录的已有 Bot，标出哪些看起来是测试用的，写明每个的最后活动时间、有没有定时任务。
 - Owner 指定要暂停的，暂停它的定时和触发器。Owner 指定还在使用的，不碰。
 - 删不删由 Owner 决定。Owner 明确同意之前不删；删之前先备份文件夹。
 
-## 第 8 步：项目切换（安装时不做）
+## 第 9 步：项目切换（安装时不做）
 
 某个项目要切换到 V5 时，按这个顺序：
 
@@ -121,13 +143,14 @@ Owner 想换时间就按 Owner 说的来。模板类定时默认是关闭的，�
 3. 按 `templates/PROJECT_AGENTS_SNIPPET.md` 改这个项目的 AGENTS.md，在项目仓库里开 PR 给 Owner 审。
 4. 如果这个项目还在用旧版的 Bot 或规则，等它手上的发布完成后再切；切换完成后，旧 Bot 才能暂停。
 
-## 第 9 步：完成报告
+## 第 10 步：完成报告
 
 用大白话给 Owner 一段总结：
 
 - 装了什么、装在哪里、选的语言、`verify.sh` 的结果。
 - 五个 Lead 的状态和冒烟测试结果。
 - 如果有旧的规则目录，它的哈希前后一致，证明没被改动。
+- 第 7 步发现的护栏缺口，以及 Owner 已批准、已完成的部分。
 - 还需要 Owner 做的事，例如确认删除哪些测试 Bot。
 
 ## 回滚

@@ -93,6 +93,11 @@ Filled in by Codex during installation. Routing uses these values.
 ## Owner
 - Timezone / 时区:
 - Language / 语言:
+- Away days (Class B clock pauses) / 休假日（B 类暂停计时）:
+
+## GitHub Project
+- Project owner/number / Project 编号:
+- Field IDs / 字段 ID:
 
 ## Orca
 - Version / 版本:

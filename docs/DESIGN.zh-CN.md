@@ -71,5 +71,5 @@ V4 用文字规定“最多三个未结束的 Worker”“只收已结算的结�
 | Chief of Staff 写错，Owner 会被误导 | 每条汇总都附证据链接；每周抽查 |
 | 上线包批准后再改范围，要走变更流程 | 这是有意的：改范围时能看到代价 |
 | Orchestration 还是实验功能 | 只用官方文档里的命令；Orca 升级后先在测试仓库里试 |
-| Bot 没有各自的 GitHub 权限隔离 | 独立性靠不同会话和不同模型保证；main 分支设保护，合并需要审查通过 |
+| Bot 没有各自的 GitHub 权限隔离 | 独立性靠不同会话和不同模型保证；硬性规则落在第 3 层（分支保护、CI 必过检查、凭据隔离），见 `oak/ENFORCEMENT.md` |
 | 没有常开机器时，合盖就停 | 用 Keep computer awake；需要 Owner 在场的事排在白天；有条件时换成 Remote Orca Server |

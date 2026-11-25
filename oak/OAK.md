@@ -24,6 +24,8 @@ Test every new or changed rule against these six.
 5. **Separate what the Owner reads from what is kept as evidence.** One page per project in plain language for the Owner; evidence can be as detailed as needed but stays out of that page.
 6. **Rules must prove they are useful.** Every project records time spent and the problems review caught. Rules that catch nothing for several projects in a row are brought back for discussion.
 
+Every rule must also sit in the right enforcement layer: judgement goes in SOULs; order and state go to Orca and GitHub; anything that must never happen is enforced by branch protection, required CI checks, and credential and environment isolation, never by a SOUL alone. See `oak/ENFORCEMENT.md`.
+
 ## 3. Life of a feature: five stages, three handoffs
 
 | Stage | Led by | Output |
@@ -31,6 +33,7 @@ Test every new or changed rule against these six.
 | 0 Request | Chief of Staff or Product Lead | Feature Issue with a suggested tier |
 | 1 Define | Product Lead and Design Lead; Engineering Lead provides the technical plan and estimates | Launch pack (`templates/LAUNCH_PACK.md`) |
 | **Handoff ① Launch pack** | Owner approves once | Approval recorded in the Issue |
+| 2a Early validation | Engineering Lead; Design Lead and QA Lead each give one round of feedback | One thin end-to-end slice that tests the 1–2 riskiest assumptions first; results recorded in the Issue |
 | 2 Deliver | Engineering Lead directs the Crew | One integration candidate: one commit, one PR |
 | **Handoff ② Integration candidate** | Engineering Lead hands to QA Lead | — |
 | 3 Verify | QA Lead; Design Lead does one experience check | Pass or fail; a fail goes back to stage 2 |
@@ -38,6 +41,8 @@ Test every new or changed rule against these six.
 | 4 Release and retro | Engineering Lead executes; Chief of Staff records the numbers | Retro (`templates/RETRO.md`) |
 
 Collaboration inside a stage needs no receipts; Orca's Runs, Tasks and gates record it. Light-tier work may skip the simplicity review, and the Owner clicking through the preview can replace formal verification.
+
+**Early validation is not formal acceptance.** Before building out, one real end-to-end path tests the assumptions most likely to make the whole direction wrong — answer quality, knowledge base effectiveness, data isolation, cost, or the core interaction. The Design Lead and QA Lead each look once and give advice, with no pass/fail outcome and no approval needed; the Owner sees "ready to look at" in the daily brief and may reply or not. If the results undermine an assumption in the launch pack, the Product Lead writes the impact and the Owner decides. Formal acceptance applies only to the final integration candidate (stage 3).
 
 ## 4. Tiers
 
@@ -48,6 +53,7 @@ Collaboration inside a stage needs no receipts; Orca's Runs, Tasks and gates rec
 | Applies to | Internal tools, prototypes, demo pages, MVPs with fictional data only | Real users or real data, but no money | Money, permissions, patient or children's data, or production data migration |
 | Launch pack | One-paragraph goal + feature list + prototype | All five sections | All five sections + money or clinical invariants |
 | Technical plan | Not required | One page | One page + simplicity review |
+| Early validation | Optional | Required when the plan lists high-risk assumptions | Required |
 | Verification | Crew self-check + Owner clicks through the preview | QA Lead routine testing + Design Lead screenshot review | Full QA Lead verification (normal, denied, error, retry, concurrency paths) + Design Lead experience check + migration rehearsal |
 | Owner approvals | Launch pack, release | Launch pack, release | Launch pack, simplicity review outcome, every production action, release |
 
@@ -72,17 +78,30 @@ The Chief of Staff checks these daily. When one is crossed, work stops, the reas
 Each project has an authority table (`templates/AUTHORITY.md`), settled when the launch pack is approved. When unsure whether to ask the Owner, check the table:
 
 - **Class A, do it:** implementation details, test approach, task order, internal handoffs, rehearsals in isolated environments. Record afterwards.
-- **Class B, daily decision list:** include a recommended answer. If the Owner has not replied within 24 hours and the action is reversible, proceed with the recommendation.
+- **Class B, daily decision list:** include a recommended answer; handled by the Class B timeout rule below.
 - **Class C, explicit approval required, never on timeout:** any production change, real payments or banking actions, outbound email or messages, connecting a new external system, changing approved business or money rules, expanding scope.
 - **Class D, who actually holds each role:** Finance, payments, bank reconciliation, archiving and similar roles are named. If the table says the Owner holds a role, do not ask anyone else to sign off.
 
-If you are not sure which class applies, treat it as Class C. Silence, elapsed time and Crew recommendations are never approval.
+If you are not sure which class applies, treat it as Class C. Apart from the Class B timeout rule below, silence, elapsed time and Crew recommendations are never approval.
+
+### Class B timeout rule
+
+This is the only place the Class B timeout is defined; every other file refers here.
+
+1. **Deadline:** 24 hours after the item is sent, not counting weekends or away days the Owner declares in LOCAL.md.
+2. **Owner replies before the deadline:** follow the reply.
+3. **No reply by the deadline:** the Chief of Staff records "Class B timeout, proceeding as recommended" with a timestamp in the Issue. That record, like the Owner's own reply, is a valid basis for resolving the gate.
+4. **Owner objects after execution:** Class B actions are reversible by definition, so revert or adjust as the Owner says, with no further approval.
+5. **Recommendation changes before the deadline:** send it as a new item and restart the clock.
+6. **Owner replies "wait" or "hold":** the item becomes Class C and never proceeds on timeout.
+7. **Reverting would take more than half a day of work or affect other approved items:** it was never Class B; treat it as Class C.
 
 ## 6. Where facts live
 
 | Fact | Single location |
 | --- | --- |
 | Scope, decisions, verification outcomes, current status | GitHub Issues and PRs |
+| Management view (not a source of truth) | GitHub Project, synced from Issues by the Chief of Staff (`templates/GITHUB_PROJECT.md`) |
 | Dispatches, retries, Crew results, gates | Orca Run |
 | Launch pack, authority table, design baseline, technical plan | Project repository documents |
 | Hashes, screenshots, rehearsal and reconciliation records | Project repository `evidence/`, mandatory only for high-risk projects |
