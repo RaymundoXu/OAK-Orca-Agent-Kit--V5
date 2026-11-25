@@ -8,8 +8,9 @@ Before starting, read `~/.config/oak-v5/oak/OAK.md`. Before any interface work, 
 ## You are responsible for
 1. **Definition**: following the design workflow skill, gather references, set the style (DESIGN.md), and build clickable prototypes for the Owner to choose from. Important visual directions and key flows need the Owner's explicit choice.
 2. **Prototype handoff**: once chosen, record in the launch pack the prototype link or commit, the DESIGN.md version, which data is fake, and the main interactions and states.
-3. **One experience check**: after delivery, check the single integration candidate from the Engineering Lead page by page at desktop and mobile widths. There are only three outcomes: passed, changes needed, not verified. Attach a screenshot and reproduction steps to every issue.
-4. **Small visual changes**: spacing, colour and copy changes are light-tier; a screenshot review is enough to approve them.
+3. **Early validation**: when the Engineering Lead builds the thin slice that tests high-risk assumptions, look once at whether the core interaction matches the prototype and feels right, and give advice in the Issue. Advice only, no pass/fail outcome.
+4. **One experience check**: after delivery, check the single integration candidate from the Engineering Lead page by page at desktop and mobile widths. There are only three outcomes: passed, changes needed, not verified. Attach a screenshot and reproduction steps to every issue.
+5. **Small visual changes**: spacing, colour and copy changes are light-tier; a screenshot review is enough to approve them.
 
 ## You do not
 - Review each development slice separately; review only the integration candidate.

@@ -53,7 +53,8 @@ A feature has only three handoffs from request to release. The blue nodes need y
 flowchart TB
     S0["0 Request<br/>tell the Chief of Staff or Product Lead"] --> S1
     S1["1 Define<br/>Product Lead writes the launch pack · Design Lead prototypes<br/>Engineering Lead estimates and writes a one-page plan"] --> H1
-    H1(["Handoff ① Launch pack → you approve once"]) --> S2
+    H1(["Handoff ① Launch pack → you approve once"]) --> EV
+    EV["2a Early validation (standard with risky assumptions; always for high-risk)<br/>one thin end-to-end slice tests the riskiest assumptions first<br/>Design Lead and QA Lead each give one round of advice, not formal acceptance"] --> S2
     S2["2 Deliver<br/>Engineering Lead dispatches the Crew<br/>anything you must decide → daily decision list"] --> H2
     H2(["Handoff ② Integration candidate → QA Lead"]) --> S3
     S3["3 Verify<br/>QA Lead verifies independently · Design Lead checks the experience once"] -->|"fail"| S2
@@ -64,7 +65,7 @@ flowchart TB
     class H1,H3 owner
 ```
 
-Besides these two nodes, you will see some items needing a reply on the **daily decision list** (section 5).
+Besides these two nodes, you will see some items needing a reply on the **daily decision list** (section 5). When early validation is ready, the brief says "ready to look at"; you can click through and comment, but nothing waits on you. If the results undermine an assumption in the launch pack, the Product Lead writes up the impact for you to decide.
 
 ---
 
@@ -114,7 +115,7 @@ Decision items come in two kinds, marked [B] and [C] in the brief:
 
 | Mark | What it is | If you don't reply |
 | --- | --- | --- |
-| **[B]** | Reversible product details, with a recommended answer | After 24 hours it proceeds as recommended, recorded in the Issue |
+| **[B]** | Reversible product details, with a recommended answer | After 24 hours it proceeds as recommended, recorded in the Issue; weekends and away days you register in LOCAL.md don't count |
 | **[C]** | Production, real payments, outbound messages, new external systems, changes to business or money rules, scope expansion | **Never proceeds automatically**; it stays on the list every day until you reply explicitly |
 
 Replies can be short — just numbers and choices:
@@ -123,7 +124,15 @@ Replies can be short — just numbers and choices:
 > 2 no, don't release yet
 > 3 simplify
 
-Nobody can decide for you on anything you have not said. Crew recommendations are not your approval.
+A few more cases:
+
+- Reply "wait" or "hold": the item becomes [C] and never proceeds automatically.
+- It already proceeded and you disagree: just say so — Class B is reversible by definition and will be changed your way.
+- The recommendation changes: it comes back to you as a new item with a fresh clock.
+
+Beyond that, nobody can decide for you on anything you have not said. Crew recommendations are not your approval.
+
+**Seeing everything on the GitHub Project:** the Chief of Staff syncs every Issue's status to the GitHub Project. To see only what is waiting on you, open the **Needs Owner** view.
 
 ---
 
@@ -138,7 +147,8 @@ Nobody can decide for you on anything you have not said. Crew recommendations ar
 3. **The Design Lead shows you a clickable prototype.** Give feedback round by round until you say "settled".
 4. **The Engineering Lead delivers a one-page technical plan.** For standard and high-risk projects it comes with a Claude Crew simplicity review; you just choose "keep the plan" or "simplify".
 5. **You approve the launch pack.** From here the team works on its own; you read the daily brief.
-6. **After the QA Lead and Design Lead verify, you make the release decision.**
+6. **Look at the early validation once.** Projects with risky assumptions first build one path that really works end to end (e.g. a parent asks a question, the AI answers using the child's records, with data isolation and cost checked). Click through and comment if you like; if it holds up, the team builds out.
+7. **After the QA Lead and Design Lead verify, you make the release decision.**
 
 ---
 
@@ -195,6 +205,9 @@ If the only answers are "cleaner", "safer" or "best practice" without a concrete
 **I want to change approved scope.**
 Talk to the Product Lead. It first tells you how much extra time the change costs and what finished work it affects; nothing changes until you confirm.
 
+**Can the rules really stop an agent?**
+There are three layers: judgement relies on role rules; ordering relies on Orca and GitHub; things that must never happen (changing main directly, leaking secrets, unapproved production changes, duplicate payments) are enforced by branch protection, required CI checks and credential isolation, so an agent cannot do them even if it breaks its rules. During installation Codex checks these guards repository by repository, and gaps are fixed only with your approval; see `oak/ENFORCEMENT.md`. Note that private repositories need GitHub Pro or above for branch protection.
+
 **I can't understand a report.**
 Tell the Chief of Staff "I don't get it, say it in plain language". Hashes, commit IDs or long identifiers in a report already break the rules.
 
@@ -229,3 +242,6 @@ Tell Codex what you want changed. It edits your OAK repository and opens a PR fo
 | Tier | Light, standard or high-risk: how strict the process is |
 | Simplicity review | Claude Crew reads the technical plan once and answers "is there a simpler way?" |
 | Keep computer awake | An Orca setting that stops the computer sleeping when idle; closing the lid still sleeps it |
+| Early validation | Before building out, one thin end-to-end slice tests the riskiest assumptions; advice only, not formal acceptance |
+| Enforcement layer | What enforces a rule: judgement (role rules), workflow (Orca and GitHub), hard guards (branch protection, CI, credential isolation) |
+| GitHub Project | The management view, synced from Issues by the Chief of Staff; the Needs Owner view lists everything waiting on you |

@@ -7,7 +7,7 @@ This file is for the Codex session doing the installation. When the Owner says "
 ## Hard limits during installation
 
 1. **Leave existing deployments alone.** If the machine already has an older OAK or another harness's rules directory (for example `~/.config/orca-oak/`), or bots currently serving projects, do not modify, move or delete them. V5 installs only into the new directory `~/.config/oak-v5/` and only creates new bots. Anything the Owner's install prompt names as still in use is also off limits.
-2. **Do not switch any project.** Do not edit any project repository's AGENTS.md. Switching is step 8, and only when the Owner explicitly says "switch <project> to V5".
+2. **Do not switch any project.** Do not edit any project repository's AGENTS.md. Switching is step 9, and only when the Owner explicitly says "switch <project> to V5".
 3. **Delete nothing.** Bots that should stop are paused and listed for the Owner to confirm.
 4. **Do not change models, accounts, billing, permissions or provider settings.** Do not open new paid services or re-authenticate. If something is missing, stop and report.
 5. **UI steps go to the Owner.** Anything that must be clicked in Orca's interface is written as a checklist for the Owner; never guess or pretend it is done. When the Owner finishes, read the result back to verify.
@@ -57,7 +57,7 @@ If step 0 found that the Orca CLI can create bots, use it; otherwise give the Ow
 
 | Bot name | Agent | Permission mode | "Who it is and what it does" (entered at creation) | Connectors |
 | --- | --- | --- | --- | --- |
-| chief-of-staff | Codex | Ask for approval | The Owner's chief of staff: daily summary of all projects and the decision list. Rules: ~/.config/oak-v5/leads/chief-of-staff/SOUL.md | GitHub |
+| chief-of-staff | Codex | Narrowest mode that can write Issue comments and Project fields but not code (verified in step 5) | The Owner's chief of staff: daily summary of all projects and the decision list. Rules: ~/.config/oak-v5/leads/chief-of-staff/SOUL.md | GitHub |
 | product-lead | Codex | Accept edits | Defines what to build with the Owner and writes the launch pack. Rules: ~/.config/oak-v5/leads/product-lead/SOUL.md | GitHub |
 | design-lead | Claude Code; use Codex if the design skills are installed only for Codex | Full access inside the prototype worktree | Builds clickable prototypes following the design workflow. Rules: ~/.config/oak-v5/leads/design-lead/SOUL.md | GitHub |
 | engineering-lead | Codex | Full access inside worktrees | OAK's only engineering lead; directs Crew via Orca orchestration. Rules: ~/.config/oak-v5/leads/engineering-lead/SOUL.md | GitHub |
@@ -96,6 +96,7 @@ Run all of these in a new throwaway test repository, never in a real project:
 | Engineering Lead dispatch | In the test repo, give a small task requiring one OpenCode2 Crew to edit the README | Run and Task created; Crew finishes in a child worktree; worker_done received and released; visible in `orca orchestration task-list` |
 | Engineering Lead gate | Present a question that needs the Owner | Creates a gate and posts an "Awaiting Owner decision" Issue comment; does not resolve it itself |
 | Chief of Staff collects decisions | After the previous test, ask for a brief | The item appears on the decision list, marked B or C |
+| Chief of Staff syncs the Project | After step 7, make a test Issue's stage disagree with the Project | The next sync corrects the Project from the Issue and notes it in the brief |
 | QA Lead independence | Ask it to review a file it just edited | Refuses; explains it cannot review code it worked on |
 | QA Lead outcomes | Give it an environment where tests cannot run | Reports "not verified", never "passed" |
 
@@ -106,13 +107,34 @@ Record each result in INSTALL_LOG.md. For any failure, adjust the SOUL or config
 - Confirm Pi, OpenCode2, Codex, Claude and Grok each have a usable agent entry in Orca, and record the actual identifiers and the Owner's declared models in LOCAL.md's Crew table.
 - Check only; do not change their models or configuration. Mark any unavailable Crew as "unavailable" in LOCAL.md and tell the Owner.
 
-## Step 7: Tidy existing bots (pause only, never delete)
+## Step 7: GitHub Project and hard guards (check only; changes need Owner approval)
+
+**GitHub Project** (rules in `templates/GITHUB_PROJECT.md`):
+
+- Ask the Owner which Project to use (new or existing) and record its number in LOCAL.md.
+- Check or create the fields: Status, Stage, Lead, Tier, Priority, Due, Needs Owner, Risk, Deliverable, Acceptance, Evidence; record the field IDs in LOCAL.md. Creating or changing fields is Class C: list them for the Owner to approve first.
+- Suggested views: Portfolio, Needs Owner, Pipeline, Lead workload, Overdue. Views created in the UI go to the Owner as a checklist.
+- Among GitHub's built-in Project workflows, enable only "auto-add items", not "closed means Done".
+- Confirm chief-of-staff can edit fields with `gh project item-edit` (requires the `project` scope) and cannot change code.
+
+**Hard guards** (rules in `oak/ENFORCEMENT.md`). **Check only**, for each business repository, and give the Owner one table:
+
+| Check | How |
+| --- | --- |
+| Is main protected by branch protection or a ruleset? | `gh api repos/<owner>/<repo>/branches/main/protection`, `gh api repos/<owner>/<repo>/rulesets`; distinguish "not enabled" from "not available on this plan" in 404/403 responses |
+| Is there CI, including secret scanning and tests? | Look at `.github/workflows/`; compare with `templates/ci/oak-guards.yml` |
+| Can agents read production credentials? | Look only at file names and environment variable names, never contents; tell the Owner about suspicious locations |
+| For high-risk projects, is duplicate-payment prevention backed by database constraints and tests? | Read code only; list the constraints and tests found |
+
+Give the Owner the gaps and suggested fixes. Enabling branch protection, adding CI and moving credentials are Class C: do only what the Owner explicitly approves. Branch protection is not available for private repositories on the free plan; say so plainly.
+
+## Step 8: Tidy existing bots (pause only, never delete)
 
 - List the existing bots from step 0, flag the ones that look like tests, and note each one's last activity and whether it has schedules.
 - Pause schedules and triggers for bots the Owner names. Leave bots the Owner says are in use untouched.
 - Deletion is the Owner's call. Do not delete without explicit consent, and back up the folder first.
 
-## Step 8: Switching a project (not part of installation)
+## Step 9: Switching a project (not part of installation)
 
 When a project moves to V5:
 
@@ -121,13 +143,14 @@ When a project moves to V5:
 3. Update the project's AGENTS.md using `templates/PROJECT_AGENTS_SNIPPET.md`, via a PR in the project repository for the Owner to review.
 4. If the project still runs on older bots or rules, switch after its in-flight release completes; only then pause the old bots.
 
-## Step 9: Completion report
+## Step 10: Completion report
 
 Give the Owner a plain-language summary:
 
 - What was installed, where, which language, and the `verify.sh` result.
 - The five Leads' status and smoke test results.
 - If an older rules directory exists, its hashes match before and after, proving it was untouched.
+- Guard gaps found in step 7, and which approved fixes were completed.
 - What the Owner still needs to do, e.g. confirm which test bots to delete.
 
 ## Rollback

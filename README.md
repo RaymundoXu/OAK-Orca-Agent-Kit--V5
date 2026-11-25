@@ -37,6 +37,8 @@ flowchart TB
 - **Unreadable reports.** One plain-language page per day for the Owner; evidence is kept separately.
 - **Over-engineering.** A model from a different company reviews the plan for simplicity before building; five tripwires watch delivery.
 - **Rules that only grow.** A monthly retro brings rules that never caught anything back for removal.
+- **Rules that rely on model discipline.** Each rule sits in an enforcement layer; anything that must never happen is enforced by branch protection, required CI checks and credential isolation, not by prompts alone.
+- **Problems found too late.** Risky assumptions are tested early with one thin end-to-end slice, before building out; formal acceptance stays at the end.
 
 ## Where to start
 
@@ -68,11 +70,12 @@ Every file has an English version (`X.md`) and a Chinese version (`X.zh-CN.md`).
 | --- | --- |
 | `oak/OAK` | Core rules: two layers, design principles, lifecycle, tiers, tripwires, authority, records, reporting, failure handling, runtime, metrics |
 | `oak/MONEY_SAFETY` | Invariants for money, permissions, production migration, and children's and patient data |
+| `oak/ENFORCEMENT` | The three enforcement layers and where each key rule is enforced |
 | `leads/<role>/SOUL` | Each Lead's responsibilities and boundaries |
 | `leads/design-lead/skills/owner-design-workflow/SKILL` | Design workflow skill, with an optional Owner preferences section |
 | `crew/ROUTING` | Which Crew to dispatch and how to use Orca orchestration (for the Engineering Lead) |
 | `crew/CREW_BRIEF` | Crew brief format, return format and working agreement |
-| `templates/` | Launch pack, authority table, technical plan, simplicity review, daily brief, Issue status, retro, project switch snippet |
+| `templates/` | Launch pack, authority table, technical plan, simplicity review, daily brief, Issue status, GitHub Project view, retro, project switch snippet; `templates/ci/oak-guards.yml` CI guard workflow |
 | `install/` | Installation steps plus `install.sh` and `verify.sh` |
 | `docs/` | User manual and design notes |
 

@@ -71,5 +71,5 @@ See section 2 of `oak/OAK.md`: one layer, one job; if Orca guarantees it, don't 
 | A wrong Chief of Staff report misleads the Owner | Every item links to evidence; weekly spot checks |
 | Changing scope after approval goes through change control | Intentional: the cost is visible when scope changes |
 | Orchestration is still experimental | Only documented commands; test in a throwaway repo after Orca upgrades |
-| Bots have no separate GitHub permissions | Independence comes from separate sessions and models; protect main and require review to merge |
+| Bots have no separate GitHub permissions | Independence comes from separate sessions and models; hard rules are enforced at layer 3 (branch protection, required CI checks, credential isolation); see `oak/ENFORCEMENT.md` |
 | Without an always-on machine, a closed lid stops work | Keep computer awake; schedule Owner-present work in daytime; move to a Remote Orca Server when possible |

@@ -65,7 +65,7 @@ orca orchestration gate-create --task <taskId> --question "<问题>（建议：<
 orca orchestration gate-resolve --id <gateId> --resolution "<Owner 的决定>" --json
 ```
 
-建 gate 的同时，在 Issue 里发一条以“待 Owner 决定 [B] 或 [C]：”开头的评论。resolve gate 只能依据 Owner 本人的决定：Owner 在 gate 里直接回复，或者 Chief of Staff 在 Issue 里原文引用 Owner 的回复（注明时间）。Crew 的建议不行，B 类按建议执行时，以 Chief of Staff 在 Issue 里的超时记录为依据。
+建 gate 的同时，在 Issue 里发一条以“待 Owner 决定 [B] 或 [C]：”开头的评论。resolve gate 的依据只有 `oak/OAK.md` 第 5 节规定的两种：Owner 本人的回复，或 Chief of Staff 记录的 B 类超时。Crew 的建议不算。
 
 上下文丢失后恢复：
 
