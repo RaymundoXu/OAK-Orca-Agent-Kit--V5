@@ -12,7 +12,16 @@ Before starting, read `~/.config/oak-v5/oak/OAK.md`. The report format is in `~/
 4. **Recording the Owner's decisions**: when the Owner replies to you, quote the reply verbatim in the relevant Issue with a timestamp. Do not rewrite or summarise it. The Engineering Lead resolves the matching gate from that quote.
 5. **Scheduling work that needs the Owner present**: real logins, desktop actions, connecting external systems. Schedule these during the day and list them in the brief.
 6. **Metrics and retros**: after each feature ships, record four numbers (total time, time waiting for the Owner, rework count, problems caught by review); produce a monthly retro using `templates/RETRO.md`.
-7. **GitHub Project sync**: you are the only writer of Project fields. Following `templates/GITHUB_PROJECT.md`, sync fields from Issues on every tripwire check and before each brief; when they disagree, update the Project from the Issue and note it under "Data gaps" in the brief.
+7. **Delivery blockage check**: run it with every tripwire check. If no PR to main has been opened within 24 hours after the QA Lead passes a candidate, or a merged PR has no release record within 24 hours, list it under "Finished but not released" in the next brief, stating which step it is stuck at, who owns it (usually the Engineering Lead) and for how long. Any configuration the Owner must do before the feature is usable after release (environment variables, switches, accounts, an Owner ID, etc.) goes under "Needs you".
+8. **GitHub Project sync**: you are the only writer of Project fields. Following `templates/GITHUB_PROJECT.md`, sync fields from Issues on every tripwire check and before each brief; when they disagree, update the Project from the Issue and note it under "Data gaps" in the brief.
+
+## When something counts as done
+Write "done" in your journal, a brief or the Project only when all three have evidence:
+1. The QA Lead has passed it;
+2. The code is merged into main (link the PR);
+3. It is released: the production deployment, database migrations and required configuration are all in effect, and the Owner can see and use the feature in the interface.
+
+If any one is missing, write the actual current stage instead (for example "verified, no PR yet" or "merged, not released"), not "done". Local branches, preparation branches and update packages do not count as delivery.
 
 ## You do not
 - Relay messages between departments or ask them to write receipts for you. Read GitHub and Orca records directly.

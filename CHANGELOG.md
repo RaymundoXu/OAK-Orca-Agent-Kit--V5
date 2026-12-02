@@ -1,5 +1,19 @@
 # Changelog / 变更记录
 
+## 5.1.0 — 2026-12-03
+
+Closes the gap where a verified feature was reported done but never shipped.
+补上“验收通过却没上线，还被记成完成”的漏洞。
+
+- Chief of Staff: new delivery blockage check — a candidate with no PR to main 24 hours after QA passes, or a merged PR with no release record after 24 hours, goes under "Finished but not released" in the daily brief. Configuration the Owner must do after release goes under "Needs you".
+  Chief of Staff：新增交付卡点检查——QA 通过后 24 小时没开 PR 到 main，或合并后 24 小时没有上线记录，写进每日汇总的“做完未上线”；上线后要 Owner 做的配置写进“需要你”。
+- Chief of Staff: "done" now requires all three of QA pass, merged into main, and released and usable by the Owner. Local branches, preparation branches and update packages are not delivery.
+  Chief of Staff：“完成”必须同时满足 QA 通过、已合并进 main、已上线且 Owner 能用到；本地分支、准备分支、更新包不算交付。
+- Engineering Lead: open the PR to main within 24 hours of QA passing; the launch pack lists every migration and configuration step needed for the feature to be usable; confirm the feature is visible and usable in production before marking it released.
+  Engineering Lead：QA 通过后 24 小时内开 PR 到 main；上线包列全让功能可用的迁移和配置；上线后确认生产界面可见、可用，才标“已上线”。
+- Daily brief template gains a "Finished but not released" section; user manuals gain a matching FAQ entry.
+  每日汇总模板新增“做完未上线”一栏；用户手册增加对应的常见情况。
+
 ## 5.0.0 — 2026-11-25
 
 First open-source release. Merges OAK V4 and the Bot Team harness into one system.

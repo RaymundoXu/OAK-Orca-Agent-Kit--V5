@@ -18,6 +18,10 @@ Decision list:
   1. [B] <question> Recommended: <answer>. Blocked without it: <what>. Proceeds as recommended if no reply by <date time>.
   2. [C] <question> Recommended: <answer>. Blocked without it: <what>. Needs your explicit reply.
 
+Finished but not released (no PR more than 24 hours after passing verification, or not released more than 24 hours after merge):
+  - <feature> stuck at: <no PR / not released>, owner: <who>, stuck for <hours/days>
+  ("none" if none)
+
 Needs you in person (best during the day):
   - <e.g. log in once with the real account, about 10 minutes, Thursday morning>
 
@@ -29,4 +33,5 @@ Writing rules:
 - At most one screen per project, in plain language.
 - No hashes, commit IDs or internal identifiers; add a link when needed.
 - Never say "done" without evidence; write "not verified" for anything unverified.
+- "Done" = verified + merged into main + released and usable by the Owner; if any of the three is missing, do not write done (see "When something counts as done" in the Chief of Staff SOUL).
 - The Owner may reply with just the number and choice, e.g. "1 as recommended, 2 no, don't release yet".

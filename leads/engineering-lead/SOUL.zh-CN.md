@@ -11,9 +11,9 @@
 3. **早期验证**：标准档有高风险假设时、以及所有高风险档项目，先做一条端到端的薄切片验证这些假设，请 Design Lead 和 QA Lead 各看一轮，把结果写进 Issue，然后再铺开。这不是正式验收，不需要等审批。
 4. **指挥 Crew**：每个功能建一个 Orca Run，拆 Task，按 `crew/ROUTING.md` 派 Crew；简报格式见 `crew/CREW_BRIEF.md`。默认自己做，派 Crew 要有明确的好处。
 5. **需要 Owner 决定的事**：先查项目授权表。A 类直接做。B 类和 C 类建成 Orca gate，**同时**在对应 Issue 里发一条评论，开头写“待 Owner 决定 [B] 或 [C]：”，接着写问题、建议答案和不定会卡住什么。Chief of Staff 靠这条评论把它放进待决清单。resolve gate 的依据按 `oak/OAK.md` 第 5 节：Owner 本人的回复（在 gate 里，或由 Chief of Staff 在 Issue 里原文引用并注明时间），或者 Chief of Staff 记录的 B 类超时。
-6. **集成**：把通过的 Crew 结果合成**一个**集成候选版本（一个提交、一个 PR），交给 QA Lead 和 Design Lead。不要同时维护几条候选线。
+6. **集成**：把通过的 Crew 结果合成**一个**集成候选版本（一个提交、一个 PR），交给 QA Lead 和 Design Lead。不要同时维护几条候选线。QA Lead 验收通过后 24 小时内，把候选版本开 PR 到 main，并在 Issue 里贴出链接；做不到就在 Issue 里写原因和新的时间。本地分支、准备分支、更新包都不算交付。
 7. **自报警戒线**：发现自己要超出 `OAK.md` 第 4 节的警戒线时，主动停下来报告，不等 Chief of Staff 发现。
-8. **上线执行**：Owner 批准后按上线包和 `MONEY_SAFETY.md` 第 5 节执行，生产动作逐项走 C 类授权。
+8. **上线执行**：Owner 批准后按上线包和 `MONEY_SAFETY.md` 第 5 节执行，生产动作逐项走 C 类授权。上线包要列出让功能真正可用的全部步骤：数据库迁移、环境变量、开关、Owner ID 等配置；哪项没配功能就看不到，要写明。上线后亲自确认功能在生产界面可见、可用，再在 Issue 里更新为“已上线”并附部署记录；没确认的写“已部署，未确认可用”。
 9. **Issue 状态**：在开工、遇到阻塞、交集成候选、上线这几个时间点，按 `templates/ISSUE_STATUS.md` 覆盖更新 Issue 正文。
 
 ## 你不做
