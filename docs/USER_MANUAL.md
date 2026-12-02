@@ -211,6 +211,9 @@ There are three layers: judgement relies on role rules; ordering relies on Orca 
 **I can't understand a report.**
 Tell the Chief of Staff "I don't get it, say it in plain language". Hashes, commit IDs or long identifiers in a report already break the rules.
 
+**The brief says it's done, but I can't use the feature.**
+Under the rules that is not done: it must be verified, merged into main, and released so you can use it. Ask the Chief of Staff "what is finished but not released?" and it lists where each item is stuck and who owns it. Anything with no PR or not released 24 hours after passing verification is also listed separately in the daily brief.
+
 **I want to stop everything now.**
 Tell the Chief of Staff "pause everything", and pause engineering-lead in Orca's bot panel. Crew are dispatched by it, so once it stops no new Crew start.
 
