@@ -8,7 +8,7 @@ The brief contains only what is relevant, in this format:
 
 ```markdown
 # Task: <name>
-- Goal and acceptance: <what counts as done and how it is verified>
+- Goal and acceptance: <user goal, gap this task closes, verification method>
 - Basis: <which section of the launch pack, design baseline, technical plan>
 - Starting point: <repository, branch, commit or frozen diff>
 - May write: <files or directories>; read-only: <which>
@@ -37,7 +37,7 @@ When done, send worker_done exactly once as Orca specifies, with both taskId and
 - Changes: <commit or diff, files touched>
 - Evidence: <checks actually run, results, environment>; write "not run" for anything not run
 - Unknowns and risks: <actions with unknown outcome, cases not covered>
-- Next: <who should do what>
+- Next: <remaining gap, paths ruled out and why, suggested next lead>
 ```
 
 A passing build, mock data or a screenshot proves only what it actually exercised. A Crew member who wrote code cannot also be its independent reviewer.

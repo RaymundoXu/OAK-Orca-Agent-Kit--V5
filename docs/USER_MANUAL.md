@@ -111,6 +111,10 @@ sequenceDiagram
 
 ## 5. Answering the decision list
 
+**Look first for what you can do.** Suppose you ask to restore daily exports. If exports work at only one branch, the brief says “partial”, names the remaining gap, who owns it and when it will be checked again. A temporary grant expiring tomorrow is visible too.
+
+For a paid feature the team checks whether the limit affects current use, merging or a future release and evaluates existing options. When a decision is needed, expect a recommendation, cost, risks and impact of waiting. The team retrieves settings it can read. Existing approvals, urgent alerts and safeguards still apply. See section 2.1 of `oak/OAK.md`.
+
 Decision items come in two kinds, marked [B] and [C] in the brief:
 
 | Mark | What it is | If you don't reply |
