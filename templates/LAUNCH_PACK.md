@@ -21,6 +21,9 @@ The Product Lead lists at least one feature that could be postponed.
 - Link or commit: <…>
 - DESIGN.md version: <…>
 - Which data is fake: <…>
+- Scope and decisions: <L1 / L2 / L3, Golden Screen, direction and final experience decisions or open items>
+- Reproducible experience: <device and viewport, entry, main task, feedback and recovery, evidence and unverified areas>
+- Integration boundary: <retained components and behaviors, adapters to replace, reuse limits and comparison method>
 
 Light tier: this section may be brief.
 

@@ -15,6 +15,7 @@
 - 业务底线：<金额、权限、隐私等限制；高风险档附 MONEY_SAFETY 相关条款>
 - 依赖：<要等谁的结果>
 - 要交回的证据：<测试、截图、对账结果等>
+- 仅设计任务：<参考与固定版本、视口、任务与状态、截图或交互回放、模拟边界、未验证项>
 - 时间预算：<估计>；超过 1.5 倍先回报
 - Orca：Run <id> / Task <id>
 ```
@@ -54,7 +55,7 @@
 - **OpenCode2 Crew**（快速、低成本）：适合大量简单的读写、搜索、分类和范围明确的实现。任务超出能力时交回并说明原因，不要切换到其他子代理或模型来硬做。
 - **Pi Crew**（中等能力）：适合普通的多文件实现、调试和常规审查。
 - **Codex Crew**：适合资金、安全、并发等难度高的代码。写资金相关代码时，按 `oak/MONEY_SAFETY.md` 补齐测试。
-- **Claude Crew**：做简化审查时按 `templates/SIMPLICITY_REVIEW.md` 回答。
+- **Claude Crew**：简化审查按 `templates/SIMPLICITY_REVIEW.md` 回答，视觉审查按 `leads/design-lead/skills/owner-design-workflow/references/DESIGN_CRITIQUE.md` 执行。
 - **Grok Crew**：交回最强的反例、它依赖的假设、影响、证据和不确定性，以及一个能证伪的测试。
 
 本文件只在 Orca 以 OAK Crew 身份派出你时生效；在其他场合不建立任何指挥关系，也不授权额外工作。

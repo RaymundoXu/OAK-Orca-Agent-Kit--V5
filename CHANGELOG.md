@@ -1,5 +1,17 @@
 # Changelog / 变更记录
 
+## 5.2.1 — 2026-12-09
+
+Design Workflow 2.0 · Owner-approved version exception for this update.
+设计流程专项更新，本次版本号经 Owner 指定。
+
+- Research each module, refine a Golden Screen and verify complete tasks with realistic synthetic data.
+  按模块研究参考，精修标杆页面，用虚构数据验证完整任务。
+- Add on-demand design system, motion and critique guides. Preserve approved directions, independent review and existing authority.
+  新增设计系统、交互动效及审查指南。沿用已确认方向、独立审查与现有权限。
+- Align five Leads, Crew briefs, routing, launch pack and manuals with evidence and frontend reuse.
+  统一五个角色、派工、上线包及手册中的验证证据和前端复用要求。
+
 ## 5.2.0 — 2026-12-09
 
 - Carry the user goal and remaining gap through existing handoffs, verification and daily reporting.
