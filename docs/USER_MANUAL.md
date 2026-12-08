@@ -24,7 +24,7 @@ flowchart TB
         OC["OpenCode2 Crew<br/>bulk simple work"]
         PI["Pi Crew<br/>routine implementation"]
         CX["Codex Crew<br/>money, security, hard problems"]
-        CL["Claude Crew<br/>read-only: simplicity review"]
+        CL["Claude Crew<br/>read-only design and simplicity reviews"]
         GK["Grok Crew<br/>read-only: counterexamples"]
     end
     R <-->|"daily brief · decision list · your decisions"| CoS
@@ -148,7 +148,7 @@ Beyond that, nobody can decide for you on anything you have not said. Crew recom
    - a feature list with **effort on every item**, split into "launch" and "later" — your best moment to cut scope;
    - an acceptance checklist: flows you will click through yourself before release;
    - an authority table: what happens automatically, what is asked, and who holds roles such as Finance.
-3. **The Design Lead shows you a clickable prototype.** Give feedback round by round until you say "settled".
+3. **Two design judgments are typical.** Compare 2–3 directions on the same task if needed. Prior choices stand. The team refines one or two Golden Screens before expanding. Try one task in the final preview, such as editing a draft, cancelling confirmation and simulating send. Say “I can’t find the main action” and Design will investigate and correct related details. Wireframes (L1) show structure, concepts (L2) show style and runnable prototypes (L3) demonstrate important product workflows. No Figma purchase or approval of internal scores is required. The preview identifies simulations and untested areas.
 4. **The Engineering Lead delivers a one-page technical plan.** For standard and high-risk projects it comes with a Claude Crew simplicity review; you just choose "keep the plan" or "simplify".
 5. **You approve the launch pack.** From here the team works on its own; you read the daily brief.
 6. **Look at the early validation once.** Projects with risky assumptions first build one path that really works end to end (e.g. a parent asks a question, the AI answers using the child's records, with data isolation and cost checked). Click through and comment if you like; if it holds up, the team builds out.

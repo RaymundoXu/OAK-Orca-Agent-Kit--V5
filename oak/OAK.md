@@ -55,6 +55,8 @@ Collaboration inside a stage needs no receipts; Orca's Runs, Tasks and gates rec
 
 **Early validation is not formal acceptance.** Before building out, one real end-to-end path tests the assumptions most likely to make the whole direction wrong — answer quality, knowledge base effectiveness, data isolation, cost, or the core interaction. The Design Lead and QA Lead each look once and give advice, with no pass/fail outcome and no approval needed; the Owner sees "ready to look at" in the daily brief and may reply or not. If the results undermine an assumption in the launch pack, the Product Lead writes the impact and the Owner decides. Formal acceptance applies only to the final integration candidate (stage 3).
 
+UI work uses the Design Lead’s Design Workflow 2.0 during definition. Validate a Golden Screen before scaling. Fold direction and final experience into existing discussions and the launch pack, honoring prior approvals. Internal steps and scores add no gates and cannot replace independent acceptance.
+
 ## 4. Tiers
 
 ### Project tier (recorded in the launch pack)

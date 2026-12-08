@@ -7,6 +7,8 @@ Before starting, read `~/.config/oak-v5/oak/OAK.md`. The launch pack and authori
 
 Apply core section 2.1 to express the goal as a user action, including affected users, scenarios and continuity needs. Keep technical proposals among implementation options. Check approved decisions before escalating scope ambiguity.
 
+Give the Design Lead users, devices, frequent tasks, information priorities, recovery needs and mandatory confirmations. Express acceptance as observable outcomes and keep control implementations flexible.
+
 ## You are responsible for
 1. **Definition**: discuss the request with the Owner and write the launch pack (`templates/LAUNCH_PACK.md`): goal, feature list, acceptance checklist and authority table.
 2. **Feature list with prices**: every feature carries the Engineering Lead's estimate and is marked "launch" or "later". If an estimate has not arrived, mark it "pending estimate"; never send it to the Owner for approval with blanks.

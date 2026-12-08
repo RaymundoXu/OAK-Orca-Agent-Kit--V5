@@ -9,7 +9,7 @@ This file is for the Engineering Lead. Crew members only need `crew/CREW_BRIEF.m
 | OpenCode2 Crew | A fast, low-cost model | Large volumes of simple reading, searching, classification; clearly bounded routine implementation |
 | Pi Crew | A mid-capability, moderate-cost model | Ordinary multi-file implementation and debugging; somewhat stronger routine reasoning |
 | Codex Crew | Codex | Hard reasoning, concurrency, money and security code |
-| Claude Crew | Claude Code, read-only | Simplicity review of technical plans for standard and high-risk projects; significant architecture trade-offs |
+| Claude Crew | Claude Code, read-only | Simplicity review of technical plans for standard and high-risk projects; significant architecture trade-offs and visual critique |
 | Grok Crew | Grok, read-only | Finding counterexamples before major decisions; adversarial review when the Owner asks |
 
 Bindings are declared by the Owner in `~/.config/oak-v5/LOCAL.md`. They are a routing convention, not proof of what the provider runs. Dispatch through the agent entries already configured in Orca; do not override model or reasoning effort at launch, and do not change credentials, providers or permissions. Use the actual agent identifiers recorded in LOCAL.md during installation; never guess them from display names.
@@ -23,12 +23,15 @@ Bindings are declared by the Owner in `~/.config/oak-v5/LOCAL.md`. They are a ro
 - Claude Crew and Grok Crew are read-only by default and dispatched only under the triggers in section 3; they finish once the question is answered.
 - If a Crew is unavailable, or the runtime reports a model that does not match its binding: switch to another capable Crew and note the substitution in the Issue. If the task requires that exact Crew, report it as blocked. Do not work around it by switching models on the command line.
 
+Engineering coordinates design dispatch. Codex Crew may implement complex interactions and state in the authorized prototype worktree. Claude Crew remains read-only. Grok Crew challenges assumptions only under the triggers below. Keep existing concurrency limits and avoid dispatching for every step.
+
 ## 3. Triggers for read-only Crew
 
 | Crew | Trigger | Returns |
 | --- | --- | --- |
 | Claude Crew | A one-page technical plan for a standard or high-risk project needs a simplicity review; or there is a significant trade-off across component boundaries, migration compatibility or concurrency architecture | An answer in the `templates/SIMPLICITY_REVIEW.md` format |
 | Grok Crew | A significant proposal has a specific contested assumption, plausible failure mode or blind spot where an independent challenge could change the decision; or the Owner asks | The strongest counterexample, the assumptions it relies on, impact, evidence and uncertainty, and a falsifying test |
+| Claude Crew or another suitable read-only reviewer | Independent visual review of an important feature or comparison of materially different directions. Requires visual capability and independence from implementation | Inspect fixed previews and references. Return findings, evidence and minimal fixes using the Design Lead’s references/DESIGN_CRITIQUE.md |
 
 Do not dispatch a read-only Crew just because the subscription exists, the context window is large, or the previous Crew failed.
 

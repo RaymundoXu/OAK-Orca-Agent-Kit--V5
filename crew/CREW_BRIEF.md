@@ -15,6 +15,7 @@ The brief contains only what is relevant, in this format:
 - Business invariants: <money, permission, privacy limits; for high-risk work, the relevant MONEY_SAFETY sections>
 - Dependencies: <whose results to wait for>
 - Evidence to return: <tests, screenshots, reconciliation results, etc.>
+- Design work only: <references and fixed revision, viewport, task and states, captures or replay, mock boundaries and unverified areas>
 - Time budget: <estimate>; report back before exceeding 1.5×
 - Orca: Run <id> / Task <id>
 ```
@@ -54,7 +55,7 @@ A passing build, mock data or a screenshot proves only what it actually exercise
 - **OpenCode2 Crew** (fast, low cost): large volumes of simple reading, writing, searching, classification and clearly bounded implementation. If a task exceeds your capability, hand it back with the reason; do not switch to other subagents or models to force it.
 - **Pi Crew** (mid capability): ordinary multi-file implementation, debugging and routine review.
 - **Codex Crew**: money, security and concurrency code. For money-related code, complete the tests required by `oak/MONEY_SAFETY.md`.
-- **Claude Crew**: answer simplicity reviews in the `templates/SIMPLICITY_REVIEW.md` format.
+- **Claude Crew**: use `templates/SIMPLICITY_REVIEW.md` for simplicity reviews and `leads/design-lead/skills/owner-design-workflow/references/DESIGN_CRITIQUE.md` for visual reviews.
 - **Grok Crew**: return the strongest counterexample, the assumptions it relies on, impact, evidence and uncertainty, and a falsifying test.
 
 This file applies only when Orca dispatches you as OAK Crew. In any other context it creates no reporting relationship and authorises no additional work.

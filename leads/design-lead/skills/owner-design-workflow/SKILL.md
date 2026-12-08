@@ -1,71 +1,48 @@
 ---
 name: owner-design-workflow
-description: "The Owner's end-to-end UI/UX design workflow. Read this skill before building or redesigning any website, app, admin panel, dashboard or component interface. It sets the order — gather references, lock the style in DESIGN.md, build pages, then screenshot self-review and wait for feedback — and says which skill to use at each step. Not for backend-only, API or no-UI refactors, or for small changes whose fix is already clear, such as copy or spacing tweaks."
+description: "Design Workflow 2.0 for new or redesigned sites, apps, admin tools and important components. Study real products, refine a representative screen and deliver an interactive high-fidelity prototype. Skip backend-only work."
 ---
 
-# The Owner's UI/UX Design Workflow
+# Design Workflow 2.0
 
-Assume the Owner is not a professional designer and will not edit designs in a design tool. The Owner picks a good-looking reference as a starting point, then looks at a live preview in the browser and gives feedback, iterating round by round. Do not "freestyle" from scratch.
+The Design Lead owns art direction, product experience and prototype implementation. Make the priority, next action and result clear at a glance. Reveal secondary detail on demand. Avoid repetitive cards, decorative labels and stock split layouts. Follow OAK section 2.1, risk tiers and existing authority. These eight steps fit inside definition. Reuse evidence without creating an Issue, gate or approval per step. For a clear copy or spacing fix, make the change and compare screenshots. Disclose missing tools and continue with what can be verified.
 
-## Aesthetic principles
+## Owner preferences
 
-**Default hard rule: showing is not reading.** Users understand at a glance; information is layered, secondary details are tucked away, and screens are not stacked with text and numbers. The Owner may rewrite this rule under "Owner preferences" below.
+Read the project's DESIGN.md, confirmed choices, current UI and Owner references first. Preserve preferences and rejected directions. The Owner chooses and responds through previews. Use Figma only when existing assets, collaboration or direct editing justify it.
 
-**Avoid:** AI-looking default templates — identical left/right split layouts, gradient purple buttons, emoji everywhere, "SECTION 01" style labels — and walls of tables crammed with information.
+## 01 Understand use
 
-Once a style is written into DESIGN.md, every page follows it; do not switch styles page by page.
+In one sentence identify the user, device, setting, task and observable success. Identify high-frequency actions, steps to remove, information needed immediately and irreversible risks. Capture the same scenario in the existing product for comparison. Check target platform, libraries, data boundaries and reuse with the Engineering Lead early.
 
-## Owner preferences (filled in by the Owner after installation; may be left blank)
+## 02 Research the module
 
-- Layouts or interactions liked before: <e.g. card layouts, click-to-expand, frosted glass>
-- Dislikes: <…>
-- Favourite reference apps or sites: <…>
+Research new features, interactions or changes of context even with an existing DESIGN.md. Start with Owner references. Search Mobbin or accessible real products separately for specific screens, complete flows and state changes. Reuse verified research for similar components. Start with 5–10 candidates where useful. Inspect images or operate the product, then link 3–5 useful examples with what transfers and what does not. Cover visuals, layout, interactions, components, motion and recovery. Still images cannot prove gestures or timing. Follow source terms, flag unverifiable details and retrieve available material yourself.
 
-These are references, not limits. If another interaction or texture suits the product better, propose it boldly and let the Owner decide after seeing it.
+## 03 L1 information architecture
 
-## Workflow
+Map the shortest user path and the way back from failure. Wireframe navigation, information priority, primary actions and hidden detail. Check for redundant transitions, one-handed use, context recovery and correction. Retain necessary confirmations. Small tasks can do this in the prototype. Check business trade-offs with the Product Lead.
 
-### Step 0: Read the current state
-- If the project root has a `DESIGN.md`, read it and go straight to step 3.
-- If not, start at step 1. If the project already has an interface, screenshot it first.
+## 04 L2 visual exploration
 
-### Step 1: Gather references
-**Sources**, in priority order:
-1. Reference screenshots sent by the Owner — highest priority.
-2. A design reference library, such as Mobbin's official MCP (`https://api.mobbin.com/mcp`, signed in with OAuth, no API key). Setup: https://docs.mobbin.com/mcp/clients/overview.
-3. If no reference library is connected in this environment, remind the Owner to connect one or ask for screenshots. Never pretend to have consulted one.
+For undecided directions, present 2–3 alternatives side by side with the same task, data and viewport. Vary several aspects of composition, density, navigation, type hierarchy, controls or action patterns. Include one unexpected yet suitable direction. Palette changes alone are insufficient. ImageGen may explore composition, illustration or mood. Verify text, data and behavior in the frontend. Obtain an explicit direction before expanding. Reuse an approved choice unless it changes materially. Record decisions in the project DESIGN.md.
 
-**When using a reference library like Mobbin:**
-- Search single screens, complete multi-step flows and website sections separately. For apps, prefer complete flows to see how pages connect.
-- Describe one kind of screen per search and name the app type; avoid vague style words like "modern" or "clean". To see a specific app, name it directly.
-- 5–10 results per search is enough.
-- Always look at the returned images themselves, not just the metadata.
-- Pick the 3–5 most useful and write one or two sentences each on what to borrow (layout, interaction, information hierarchy), with links.
-- Save references worth keeping into a collection named after the project for next time.
-- If results include a usage notice, show it to the Owner verbatim.
+## 05 Golden Screen
 
-### Step 2: Set the style and create DESIGN.md
-- Pick 2–3 style directions that best fit the product (for example, the design languages of products such as Linear, Apple or Raycast). At least one should go beyond the Owner's known preferences, to show a direction the Owner would not think of.
-- Put the 2–3 directions side by side on one comparison page for the Owner to choose. **Do not start real pages before the Owner chooses.**
-- After the choice, write DESIGN.md in the project root with an "Owner preferences" section, and fix colours, typography, spacing, radii, shadows or frosted glass, and component states.
+Refine 1–2 screens representing the most frequent or difficult task before expanding. Use plausible synthetic data for normal, long-content and failed states. Inspect typography, numbers, composition, optical alignment, control feel, feedback and transitions. Compare rendered captures and references at matching device sizes. Correct specific gaps. Ask whether the screen is ready to represent the released product. Fix placeholder controls and rough interactions first. Early previews are optional and add no approval.
 
-### Step 3: Build pages
-- Use shadcn for base components: run `npx shadcn@latest init` if the project lacks it. Take all styles from DESIGN.md tokens; never hard-code colours.
-- If design skills are available (style comparison, page polishing, highlight interactions, motion, accessibility checks), use them as their own instructions say. No heavy motion in admin and tool interfaces.
-- **Previews must be clickable end to end**: deliver a running, interactive prototype, not a static mockup.
-  - Main flows work from start to finish; pages navigate for real; no dead buttons or broken links.
-  - Every clickable element gives feedback: pressed, hover, loading, success or failure states, and page transitions.
-  - Without a backend, fill pages with realistic fake data and say which data is fake at handoff.
-  - App projects default to a phone-sized preview. For Expo (React Native) projects, also provide an Expo Go QR code so the Owner can try it on their own phone. Note any features that need a real device (push, camera, haptics).
+## 06 Component and interaction system
 
-### Step 4: Screenshot self-review
-- Start a local preview and take one screenshot at desktop width and one at phone width; review them yourself first.
-- Click through the main flows yourself to confirm there are no dead buttons, wrong pages or missing states.
-- Check against DESIGN.md and the principles above; fix anything that looks AI-generated or inconsistent.
-- If an accessibility tool is available, check contrast and responsiveness.
+Read [Design system](references/DESIGN_SYSTEM.md) and [Interaction and motion](references/INTERACTION_MOTION.md) as needed. Extract reusable foundations, layout, components, interaction, motion and content into DESIGN.md. Complex products can show states in an internal playground, preferably using the existing environment. Keep the visual language consistent while adapting layouts to each module.
 
-### Step 5: Hand to the Owner and wait for feedback
-- Give the Owner a preview link or screenshots plus three to five sentences on what changed and why. No long design write-ups.
-- Change only what the Owner points out in each round. When the Owner says "settled", add the newly agreed rules to DESIGN.md and reuse them on the next page.
+## 07 L3 functional prototype
 
-If a skill or reference library is not available in the current environment, skip that part and say so at handoff; do not invent a substitute.
+Important business products default to runnable L3 prototypes covering complete tasks. Prefer the product stack. Standalone web work can use React, TypeScript, Vite and CSS or Tailwind. Choose Radix, shadcn, custom components or Motion as needed. Single-file HTML suits quick exploration and simple products. Test native apps on the target stack and provide a device preview for Expo projects when available. A prototype does not authorize paid services or production dependency changes.
+
+Use local state or a mock data adapter. Label simulations and isolate real messaging, inventory and money writes. Test the main path, empty, pending, success, failure and recovery states, including ambiguous outcomes where applicable. Every enabled control responds. Disable unfinished actions with a reason. Preserve edits, focus and return position. Engineering should be able to replace data access while retaining suitable UI.
+
+## 08 Critique and refinement
+
+Use [Design critique](references/DESIGN_CRITIQUE.md) for visual inspection, hands-on interaction testing and independent review of significant features. Retest against the baseline. When the Owner says “cluttered”, investigate density, hierarchy, journey and feedback. Fix related problems proactively inside the approved direction. Respect explicit choices, business rules and authority over material changes.
+
+Give the Owner a working preview, one task to try, a short change summary and mock or verification limits. Direction and final experience are the two default design decisions and can fit existing conversations. Obtain final experience confirmation and record important paths in the existing launch pack. Retain references, version, key states and reuse boundaries for integration comparison.
