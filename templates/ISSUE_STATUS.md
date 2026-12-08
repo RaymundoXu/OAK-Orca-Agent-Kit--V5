@@ -7,10 +7,11 @@ The Issue body holds only the current status. Overwrite it when the status chang
 Tier: <…> · Stage: <define / early validation / deliver / verify / release / done>
 
 **Done**
-- <…>
+- Goal and acceptance: <who needs to do what, how to verify success>
+- Current state: <verified capability, affected action and cause, flag unknowns>
 
 **Next**
-- <who> <does what>, expected <date>
+- <who> <closes which gap, separating recovery from longer-term work>, expected <date>
 
 **Needs the Owner**
 - <none / decision items, Class B or C>

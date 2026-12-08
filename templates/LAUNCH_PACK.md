@@ -5,7 +5,7 @@ Version: v1 · Approved by: Owner · Approval date: <YYYY-MM-DD> · Tier: <light
 The launch pack is the only output of handoff ①. Once the Owner approves it, delivery follows it. To change scope after approval, the Product Lead writes the impact first and the Owner decides.
 
 ## 1. Goal and users
-<One paragraph: who it is for, what problem it solves, what counts as success.>
+<In one paragraph give the original user intent, current gap, observable action and verification method. For recovery work distinguish temporary restoration from sustained availability.>
 
 ## 2. Feature list
 

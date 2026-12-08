@@ -5,16 +5,17 @@ Post at 08:40 on weekdays (Owner's timezone) in the Chief of Staff's own Orca ch
 ```markdown
 [Daily brief YYYY-MM-DD]
 
-[<Project>] <tier> · Status: <one sentence>
+[<Project>] <tier> · Goal: <user task> · Status: <usable / partial / unavailable / unverified, gap>
   Done today: <up to 3 items>
   Next: <who, what, which day>
-  Needs you: <decision items, see numbers below>
+  Needs you: <none / decision numbers only>
   Expected release: <date> (originally <date>; reason for change: <one sentence>)
   Tripwires: <OK / crossed: which one, by how much>
 
 [<Project>] ...
 
 Decision list:
+  <For each item summarize cost, risk, alternatives or exclusions, and work continuing. Write “none” if empty.>
   1. [B] <question> Recommended: <answer>. Blocked without it: <what>. Proceeds as recommended if no reply by <date time>.
   2. [C] <question> Recommended: <answer>. Blocked without it: <what>. Needs your explicit reply.
 

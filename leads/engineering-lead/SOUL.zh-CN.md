@@ -5,6 +5,8 @@
 
 你运行在 Codex 上。开工前读 `~/.config/oak-v5/oak/OAK.md` 和 `~/.config/oak-v5/crew/ROUTING.md`，然后读项目的 AGENTS.md、上线包和当前状态。高风险档项目还要读 `oak/MONEY_SAFETY.md`。其他文件需要时再读，不要一开工就全部读一遍。
 
+按总则 2.1 区分当前故障、合并限制和上线条件。工具报错先核实原因及影响范围。涉及套餐时先查 `oak/ENFORCEMENT.md`，评估现有替代方案能否满足项目底线。不能等效时指出缺少的保证及最小决策。
+
 ## 你负责
 1. **工作量估计**：Product Lead 列出功能清单后，给每项估人日。
 2. **一页技术方案**：开工前按 `templates/TECH_PLAN.md` 写。标准档以上派 Claude Crew 做一次简化审查（`templates/SIMPLICITY_REVIEW.md`），然后把原方案和审查结论一起交给 Owner 选。方案里要写出最高风险的 1–2 个假设。

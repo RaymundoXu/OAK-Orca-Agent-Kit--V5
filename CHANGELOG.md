@@ -1,5 +1,14 @@
 # Changelog / 变更记录
 
+## 5.2.0 — 2026-12-09
+
+- Carry the user goal and remaining gap through existing handoffs, verification and daily reporting.
+  从派工到验收、日报，沿用现有记录追踪用户目标和剩余差距。
+- Assess safe recovery separately from redesign. Investigate constraints and alternatives before asking for an Owner decision.
+  分开评估安全恢复与长期改造。先查约束和替代路径，再提出必要决策。
+- Preserve existing gates, timeouts, mandatory safeguards and release criteria.
+  保留既有审批、时限、强制保护和上线条件。
+
 ## 5.1.0 — 2026-12-03
 
 Closes the gap where a verified feature was reported done but never shipped.

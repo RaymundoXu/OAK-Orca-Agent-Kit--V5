@@ -26,6 +26,17 @@ Test every new or changed rule against these six.
 
 Every rule must also sit in the right enforcement layer: judgement goes in SOULs; order and state go to Orca and GitHub; anything that must never happen is enforced by branch protection, required CI checks, and credential and environment isolation, never by a SOUL alone. See `oak/ENFORCEMENT.md`.
 
+### 2.1 Own the user outcome
+
+**Start with what the user needs to do.** On intake or resumption, recover the goal, affected users, observable success criteria and current gap from the Feature Issue, approvals and latest instructions. Preserve the original intent and note approved changes. The current stage lead owns progress and names the next lead at handoff. Use existing records. One sentence can cover a small task.
+
+1. **Investigate before asking.** Before adding a prerequisite or escalating, identify the affected user action. Check authorized sources, prior decisions, project constraints and existing alternatives. Distinguish confirmed faults, missing evidence, mandatory controls and team assumptions. Remove unsupported self-imposed constraints and try the smallest reversible fix within scope. Immediately report clear approval needs and urgent alerts while investigation continues.
+2. **Assess recovery first.** When a capability breaks, assess service restoration separately from the long-term change. Prioritize the shortest recovery that meets the same safeguards. If recovery must wait, show the dependency and evidence. Pause only affected actions and continue independent authorized work. Section 4 tripwires and other explicit stop rules still apply.
+3. **Escalate only the decision.** Apply section 5. Cite a still-valid decision covering the same target, action and conditions instead of asking twice. Ask only about changed conditions and preserve per-action approvals. Explain the recommendation, cost and risk, viable alternatives and trade-offs (or reasons for exclusion), impact of waiting and work continuing in business terms. Retrieve accessible evidence yourself.
+4. **Verify the outcome.** Mark each success criterion verified, unverified or failed. Distinguish temporary recovery from sustained availability and note known expiry conditions. If verification needs more access, state the evidence limit and next step. Never perform an unauthorized live transaction, message or production change to prove usability. Existing acceptance and release criteria still apply.
+
+These rules grant no additional authority and preserve financial, privacy, approval and mandatory check requirements. Procedural checks cannot substitute for required system enforcement (see `oak/ENFORCEMENT.md`).
+
 ## 3. Life of a feature: five stages, three handoffs
 
 | Stage | Led by | Output |
@@ -125,7 +136,7 @@ Only the Chief of Staff sends reports to the Owner (`templates/DAILY_BRIEF.md`),
 
 - Two consecutive failures on the same route and the same hypothesis: stop and change approach — a new hypothesis, a smaller scope, or a different Crew. New sessions, models or names do not reset the failure history.
 - When an external action (payment, email, third-party write) has an unknown outcome, establish the actual state first and **never resend**. See `oak/MONEY_SAFETY.md`.
-- Missing information, permissions or environments: mark the work as blocked, state what is missing and who can provide it. Do not guess or fabricate results.
+- For missing information, access or environments, use section 2.1 to identify the affected action, missing prerequisite, evidence and responsible person. Do not guess or fabricate results.
 
 ## 9. Runtime environment
 
