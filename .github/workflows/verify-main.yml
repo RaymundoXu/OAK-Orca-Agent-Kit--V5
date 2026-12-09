@@ -1,0 +1,37 @@
+name: Verify main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-main-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  oak-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both installation languages in isolated directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n install/install.sh
+          bash -n install/verify.sh
+          for lang in en zh-CN; do
+            export OAK_HOME="$RUNNER_TEMP/oak-$lang"
+            bash install/install.sh --lang "$lang" --apply
+            bash install/verify.sh --lang "$lang"
+            (cd "$OAK_HOME" && sha256sum -c MANIFEST.sha256)
+            for role in chief-of-staff design-lead engineering-lead product-lead qa-lead; do
+              test -s "$OAK_HOME/leads/$role/SOUL.md"
+            done
+          done
